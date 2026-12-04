@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>India's air, season by season</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f3;--panel:rgba(255,255,255,.82);--ink:#17252e;--mute:#5d6e78;--line:#d5dde2;--c1:#2f9e8f;--c2:#e8b52e;--c3:#e8812e;--c4:#c93a2e;--c5:#6e1b2b;--sel:#17252e;--ho:.16;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e161b;--panel:rgba(24,36,43,.8);--ink:#e6edf0;--mute:#93a5ae;--line:#2b3b44;--c1:#3dbfae;--c2:#f0c545;--c3:#f08f3c;--c4:#ec5a4b;--c5:#c4506a;--sel:#e6edf0;--ho:.26}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e161b;--panel:rgba(24,36,43,.8);--ink:#e6edf0;--mute:#93a5ae;--line:#2b3b44;--c1:#3dbfae;--c2:#f0c545;--c3:#f08f3c;--c4:#ec5a4b;--c5:#c4506a;--sel:#e6edf0;--ho:.26}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow-x:hidden;min-height:100vh}
+.haze{position:fixed;width:70vmax;height:70vmax;border-radius:50%;filter:blur(90px);opacity:var(--ho);pointer-events:none;transition:background 1.6s;z-index:0}
+.haze.a{left:-20vmax;top:-20vmax;animation:d1 26s ease-in-out infinite alternate}
+.haze.b{right:-25vmax;bottom:-25vmax;animation:d2 32s ease-in-out infinite alternate}
+@keyframes d1{to{transform:translate(30vmax,18vmax) scale(1.2)}}
+@keyframes d2{to{transform:translate(-26vmax,-20vmax) scale(.85)}}
+main{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:22px 16px 36px}
+h1{font:700 clamp(26px,4.4vw,40px)/1.1 "Source Serif 4",Georgia,serif;margin:0 0 6px;max-width:22ch;animation:up .7s both}
+#lede{margin:0 0 16px;color:var(--mute);max-width:72ch;animation:up .7s .1s both}
+#lede b{color:var(--ink)}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:22px;background:var(--panel);backdrop-filter:blur(8px);padding:3px}
+button,select{font:inherit;color:var(--ink)}
+.seg button,.btn{border:0;background:none;padding:7px 14px;border-radius:18px;cursor:pointer;font-weight:500;transition:background .3s,color .3s}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.btn{border:1px solid var(--line);background:var(--panel)}
+.btn[aria-pressed=true]{background:var(--c4);border-color:var(--c4);color:#fff}
+select{padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel)}
+button:focus-visible,.row:focus-visible,circle:focus-visible,select:focus-visible{outline:2px solid var(--c4);outline-offset:2px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.kp div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;backdrop-filter:blur(8px);animation:up .6s both}
+.kp small{display:block;color:var(--mute);font-size:12px}.kp b{font:700 24px/1.2 "Source Serif 4",Georgia,serif;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;backdrop-filter:blur(8px)}
+h2{font:600 15px/1.3 "IBM Plex Sans",sans-serif;margin:0 0 8px}
+.maps{display:grid;gap:12px}.maps.two{grid-template-columns:1fr 1fr}
+@media (max-width:620px){.maps.two{grid-template-columns:1fr}}
+figure{margin:0}figcaption{font-weight:600;margin-bottom:4px}
+svg{width:100%;height:auto;display:block}
+circle{transform-box:fill-box;transform-origin:center;transition:transform .7s cubic-bezier(.3,.7,.2,1),fill .7s,stroke .7s,opacity .7s;cursor:pointer;stroke-width:1.4px}
+.m-bubble circle{fill-opacity:.85}
+.m-ring circle{fill-opacity:0;stroke-width:3px}
+.m-glow circle{fill-opacity:.8;filter:blur(7px)}
+circle.sel{stroke:var(--sel)!important;stroke-width:3px;filter:none}
+text.lb{transition:opacity .5s;pointer-events:none}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+#rank{max-height:340px;overflow:auto;margin-bottom:12px}
+.row{display:grid;grid-template-columns:116px 1fr 46px;gap:8px;align-items:center;padding:3px 4px;border-radius:5px;cursor:pointer;font-size:13.5px}
+.row:hover,.row.on{background:rgba(127,127,127,.14)}.row.on{font-weight:600}
+.tr{height:10px;position:relative}.bar1{height:10px;border-radius:5px;transition:width .7s cubic-bezier(.3,.7,.2,1),background .7s;position:absolute;left:0;top:0}
+.row span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.sbars{display:flex;align-items:flex-end;gap:12px;height:170px;position:relative}
+.sb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.sb .b{width:100%;max-width:54px;border-radius:5px 5px 0 0;transition:height .7s cubic-bezier(.3,.7,.2,1)}
+.sb small{font-size:11.5px;color:var(--mute)}.sb em{font-style:normal;font-size:12.5px;font-weight:600}
+.ref{position:absolute;left:0;right:0;border-top:1px dashed var(--mute);font-size:10.5px;color:var(--mute)}.ref span{position:absolute;right:0;top:-14px}
+#note{font-size:13px;color:var(--mute);margin:8px 0 0}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 10px;border-radius:6px;font-size:12.5px;display:none;z-index:9}
+footer{margin-top:14px;color:var(--mute);font-size:12.5px;max-width:92ch}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="haze a" id="ha"></div><div class="haze b" id="hb"></div>
+<main>
+<h1>India's air, season by season</h1>
+<p id="lede"></p>
+<div class="bar">
+ <div class="seg" id="seasons" role="group" aria-label="Season"></div>
+ <div class="seg" id="types" role="group" aria-label="Map style"></div>
+ <button class="btn" id="play">Play seasons</button>
+ <button class="btn" id="cmp" aria-pressed="false">Compare</button>
+ <label id="vsw" hidden>against <select id="vs"></select></label>
+</div>
+<div class="kp" id="kp"></div>
+<div class="grid">
+ <section><div class="maps" id="maps">
+  <figure><figcaption id="capA"></figcaption><svg id="mA" viewBox="0 0 520 520" role="img" aria-label="Map of mean PM2.5 by city"></svg></figure>
+  <figure id="figB" hidden><figcaption id="capB"></figcaption><svg id="mB" viewBox="0 0 520 520" role="img" aria-label="Comparison map"></svg></figure>
+ </div><div class="legend" id="leg"></div></section>
+ <section><h2 id="rh"></h2><div id="rank"></div><h2 id="ch"></h2><div class="sbars" id="sb"></div><p id="note"></p></section>
+</div>
+<footer>Mean of daily PM2.5 readings (µg/m³), CPCB city data, Jan 2015 to Jul 2020. Dashed lines mark the national limits of 40 (annual) and 60 (24-hour). Cities are placed by latitude and longitude, so there is no basemap. Coverage differs by city and year, and a blank means no readings that season.</footer>
+</main><div id="tip"></div>
+<script>
+const D=[["Ahmedabad","Gujarat",23.03,72.59,3,43.6,484],["Ahmedabad","Gujarat",23.03,72.59,4,98.0,236],["Ahmedabad","Gujarat",23.03,72.59,2,69.8,362],["Ahmedabad","Gujarat",23.03,72.59,1,80.9,299],["Aizawl","Mizoram",23.73,92.72,3,3.4,29],["Aizawl","Mizoram",23.73,92.72,2,22.0,82],["Amaravati","Andhra Pradesh",16.57,80.36,3,17.5,231],["Amaravati","Andhra Pradesh",16.57,80.36,4,45.1,119],["Amaravati","Andhra Pradesh",16.57,80.36,2,25.1,271],["Amaravati","Andhra Pradesh",16.57,80.36,1,64.5,271],["Amritsar","Punjab",31.62,74.88,3,40.7,321],["Amritsar","Punjab",31.62,74.88,4,87.5,154],["Amritsar","Punjab",31.62,74.88,2,51.2,356],["Amritsar","Punjab",31.62,74.88,1,60.5,262],["Bengaluru","Karnataka",12.97,77.59,3,23.5,603],["Bengaluru","Karnataka",12.97,77.59,4,38.9,302],["Bengaluru","Karnataka",12.97,77.59,2,38.6,509],["Bengaluru","Karnataka",12.97,77.59,1,47.1,449],["Bhopal","Madhya Pradesh",23.25,77.4,3,15.9,45],["Bhopal","Madhya Pradesh",23.25,77.4,4,70.5,61],["Bhopal","Madhya Pradesh",23.25,77.4,2,31.8,83],["Bhopal","Madhya Pradesh",23.25,77.4,1,69.9,91],["Brajrajnagar","Odisha",21.85,83.92,3,34.4,225],["Brajrajnagar","Odisha",21.85,83.92,4,60.9,78],["Brajrajnagar","Odisha",21.85,83.92,2,72.3,237],["Brajrajnagar","Odisha",21.85,83.92,1,87.4,213],["Chandigarh","Chandigarh",30.74,76.79,3,24.7,45],["Chandigarh","Chandigarh",30.74,76.79,4,70.9,61],["Chandigarh","Chandigarh",30.74,76.79,2,18.4,92],["Chandigarh","Chandigarh",30.74,76.79,1,52.3,91],["Chennai","Tamil Nadu",13.09,80.28,3,44.0,626],["Chennai","Tamil Nadu",13.09,80.28,4,51.7,304],["Chennai","Tamil Nadu",13.09,80.28,2,51.2,530],["Chennai","Tamil Nadu",13.09,80.28,1,57.9,432],["Coimbatore","Tamil Nadu",11.01,76.97,3,24.2,138],["Coimbatore","Tamil Nadu",11.01,76.97,4,29.8,61],["Coimbatore","Tamil Nadu",11.01,76.97,2,26.4,88],["Coimbatore","Tamil Nadu",11.01,76.97,1,38.8,91],["Delhi","Delhi",28.65,77.23,3,54.3,639],["Delhi","Delhi",28.65,77.23,4,188.8,305],["Delhi","Delhi",28.65,77.23,2,90.2,552],["Delhi","Delhi",28.65,77.23,1,182.2,511],["Ernakulam","Kerala",9.97,76.28,3,11.0,29],["Ernakulam","Kerala",9.97,76.28,2,20.5,91],["Ernakulam","Kerala",9.97,76.28,1,46.2,38],["Gurugram","Haryana",28.46,77.03,3,85.4,482],["Gurugram","Haryana",28.46,77.03,4,158.5,240],["Gurugram","Haryana",28.46,77.03,2,101.5,435],["Gurugram","Haryana",28.46,77.03,1,150.1,368],["Guwahati","Assam",26.18,91.75,3,27.6,153],["Guwahati","Assam",26.18,91.75,4,57.0,61],["Guwahati","Assam",26.18,91.75,2,61.9,184],["Guwahati","Assam",26.18,91.75,1,124.4,103],["Hyderabad","Andhra Pradesh",17.38,78.46,3,30.4,621],["Hyderabad","Andhra Pradesh",17.38,78.46,4,61.3,302],["Hyderabad","Andhra Pradesh",17.38,78.46,2,43.7,517],["Hyderabad","Andhra Pradesh",17.38,78.46,1,64.2,451],["Jaipur","Rajasthan",26.92,75.79,3,40.9,372],["Jaipur","Rajasthan",26.92,75.79,4,78.3,183],["Jaipur","Rajasthan",26.92,75.79,2,46.9,276],["Jaipur","Rajasthan",26.92,75.79,1,64.8,271],["Jorapokhar","Jharkhand",23.74,86.41,3,22.5,45],["Jorapokhar","Jharkhand",23.74,86.41,4,70.5,57],["Jorapokhar","Jharkhand",23.74,86.41,2,54.7,136],["Jorapokhar","Jharkhand",23.74,86.41,1,84.2,141],["Kochi","Kerala",9.94,76.26,3,18.0,31],["Kochi","Kerala",9.94,76.26,2,24.3,92],["Kochi","Kerala",9.94,76.26,1,58.8,39],["Kolkata","West Bengal",22.56,88.36,3,24.6,263],["Kolkata","West Bengal",22.56,88.36,4,88.4,122],["Kolkata","West Bengal",22.56,88.36,2,40.9,193],["Kolkata","West Bengal",22.56,88.36,1,130.9,181],["Lucknow","Uttar Pradesh",26.84,80.92,3,50.7,632],["Lucknow","Uttar Pradesh",26.84,80.92,4,166.7,305],["Lucknow","Uttar Pradesh",26.84,80.92,2,90.5,518],["Lucknow","Uttar Pradesh",26.84,80.92,1,175.8,452],["Mumbai","Maharashtra",19.07,72.88,3,16.6,274],["Mumbai","Maharashtra",19.07,72.88,4,50.5,118],["Mumbai","Maharashtra",19.07,72.88,2,22.5,211],["Mumbai","Maharashtra",19.07,72.88,1,68.1,181],["Patna","Bihar",25.59,85.14,3,47.9,401],["Patna","Bihar",25.59,85.14,4,164.2,294],["Patna","Bihar",25.59,85.14,2,79.3,409],["Patna","Bihar",25.59,85.14,1,207.6,433],["Shillong","Meghalaya",25.57,91.88,3,43.4,65],["Shillong","Meghalaya",25.57,91.88,4,17.1,29],["Shillong","Meghalaya",25.57,91.88,2,26.3,67],["Shillong","Meghalaya",25.57,91.88,1,29.5,85],["Talcher","Odisha",20.95,85.23,3,24.5,208],["Talcher","Odisha",20.95,85.23,4,58.6,96],["Talcher","Odisha",20.95,85.23,2,53.3,235],["Talcher","Odisha",20.95,85.23,1,110.1,202],["Thiruvananthapuram","Kerala",8.49,76.95,3,15.2,364],["Thiruvananthapuram","Kerala",8.49,76.95,4,28.6,166],["Thiruvananthapuram","Kerala",8.49,76.95,2,25.7,275],["Thiruvananthapuram","Kerala",8.49,76.95,1,47.7,265],["Visakhapatnam","Andhra Pradesh",17.68,83.2,3,33.1,349],["Visakhapatnam","Andhra Pradesh",17.68,83.2,4,51.8,216],["Visakhapatnam","Andhra Pradesh",17.68,83.2,2,30.7,314],["Visakhapatnam","Andhra Pradesh",17.68,83.2,1,72.2,353]];
+const S=['Winter','Summer','Monsoon','Post-monsoon'],$=id=>document.getElementById(id);
+const cities=[...new Set(D.map(r=>r[0]))],info={};
+cities.forEach(c=>{const r=D.find(x=>x[0]==c);info[c]={st:r[1],la:r[2],lo:r[3]}});
+const V={};D.forEach(r=>{(V[r[4]]=V[r[4]]||{})[r[0]]={v:r[5],n:r[6]}});
+const val=(c,s)=>V[s][c]||null;
+const col=v=>v<=40?'var(--c1)':v<=60?'var(--c2)':v<=90?'var(--c3)':v<=150?'var(--c4)':'var(--c5)';
+const st={a:1,b:3,cmp:false,type:'bubble',sel:'Delhi',timer:null};
+const px=c=>10+(info[c].lo-67)/31*500,py=c=>10+(37-info[c].la)/30*500;
+const mean=s=>{const v=Object.values(V[s]).map(x=>x.v);return v.reduce((a,b)=>a+b,0)/v.length};
+const maps=[];
+function mk(svg){let h='';
+ for(let lo=70;lo<=95;lo+=5){const x=10+(lo-67)/31*500;h+=`<line x1="${x}" x2="${x}" y1="10" y2="510" stroke="var(--line)"/><text x="${x}" y="519" font-size="9" fill="var(--mute)" text-anchor="middle">${lo}°E</text>`}
+ for(let la=10;la<=35;la+=5){const y=10+(37-la)/30*500;h+=`<line y1="${y}" y2="${y}" x1="10" x2="510" stroke="var(--line)"/><text x="12" y="${y-3}" font-size="9" fill="var(--mute)">${la}°N</text>`}
+ h+=cities.map(c=>`<circle data-c="${c}" tabindex="0" cx="${px(c)}" cy="${py(c)}" r="10"/>`).join('');
+ h+=cities.map(c=>`<text class="lb" data-l="${c}" x="${px(c)+12}" y="${py(c)+4}" font-size="11" font-weight="600" fill="var(--ink)" opacity="0">${c}</text>`).join('');
+ svg.innerHTML=h;
+ svg.querySelectorAll('circle').forEach(e=>{const c=e.dataset.c;
+  e.onmousemove=ev=>{const r=val(c,svg._s);if(!r)return;const t=$('tip');t.style.display='block';t.innerHTML=`<b>${c}</b>, ${info[c].st}<br>${r.v.toFixed(1)} µg/m³ · ${r.n} readings`;t.style.left=Math.min(ev.clientX+12,innerWidth-200)+'px';t.style.top=ev.clientY+12+'px'};
+  e.onmouseleave=()=>$('tip').style.display='none';
+  e.onclick=()=>{st.sel=c;render()};e.onkeydown=k=>{if(k.key=='Enter'){st.sel=c;render()}}});
+ const o={svg,upd(s){svg._s=s;svg.setAttribute('class','m-'+st.type);
+  const top=Object.entries(V[s]).sort((a,b)=>b[1].v-a[1].v).slice(0,5).map(x=>x[0]);
+  svg.querySelectorAll('circle').forEach(e=>{const c=e.dataset.c,r=val(c,s);
+   if(!r){e.style.opacity=0;e.style.transform='scale(.1)';return}
+   const R=(3.5+Math.sqrt(r.v)*1.15)*(st.type=='glow'?1.9:1);
+   e.style.opacity=1;e.style.transform=`scale(${R/10})`;e.style.fill=col(r.v);e.style.stroke=col(r.v);
+   e.classList.toggle('sel',c==st.sel)});
+  svg.querySelectorAll('.lb').forEach(t=>t.style.opacity=top.includes(t.dataset.l)?1:0)}};
+ return o}
+function anim(el,to,dec){const from=el._v||0,t0=performance.now();el._v=to;
+ (function f(t){const k=Math.min(1,(t-t0)/700),e=1-Math.pow(1-k,3);el.textContent=(from+(to-from)*e).toFixed(dec);if(k<1)requestAnimationFrame(f)})(t0)}
+function ctrl(){
+ $('seasons').innerHTML=S.map((s,i)=>`<button aria-pressed="${st.a==i+1}" data-s="${i+1}">${s}</button>`).join('');
+ $('seasons').querySelectorAll('button').forEach(b=>b.onclick=()=>{stop();st.a=+b.dataset.s;render()});
+ $('types').innerHTML=[['bubble','Bubbles'],['glow','Heat glow'],['ring','Rings']].map(([k,l])=>`<button aria-pressed="${st.type==k}" data-t="${k}">${l}</button>`).join('');
+ $('types').querySelectorAll('button').forEach(b=>b.onclick=()=>{st.type=b.dataset.t;render()});}
+function stop(){if(st.timer){clearInterval(st.timer);st.timer=null;$('play').textContent='Play seasons';$('play').setAttribute('aria-pressed','false')}}
+$('play').onclick=()=>{if(st.timer){stop();return}$('play').textContent='Pause';$('play').setAttribute('aria-pressed','true');
+ st.timer=setInterval(()=>{st.a=st.a%4+1;render()},2400)};
+$('cmp').onclick=()=>{st.cmp=!st.cmp;$('cmp').setAttribute('aria-pressed',st.cmp);render()};
+$('vs').innerHTML=S.map((s,i)=>`<option value="${i+1}" ${i==2?'selected':''}>${s}</option>`).join('');
+$('vs').onchange=e=>{st.b=+e.target.value;render()};
+function render(){ctrl();
+ const a=st.a,rows=Object.entries(V[a]).sort((x,y)=>y[1].v-x[1].v),avg=mean(a);
+ $('maps').className='maps'+(st.cmp?' two':'');$('figB').hidden=!st.cmp;$('vsw').hidden=!st.cmp;
+ maps[0].upd(a);if(st.cmp)maps[1].upd(st.b);
+ $('capA').textContent=S[a-1]+' mean PM2.5';$('capB').textContent=S[st.b-1]+' mean PM2.5';
+ const w=Object.keys(V[1]).filter(c=>V[3][c]),wr=w.reduce((s,c)=>s+V[1][c].v,0)/w.reduce((s,c)=>s+V[3][c].v,0);
+ const over=rows.filter(r=>r[1].v>60).length;
+ $('lede').innerHTML=`<b>${rows[0][0]}</b> has the worst ${S[a-1].toLowerCase()} air at <b>${rows[0][1].v.toFixed(1)} µg/m³</b>. <b>${over} of ${rows.length}</b> cities average above the 60 limit this season.`;
+ $('kp').innerHTML=`<div><small>Most polluted</small><b>${rows[0][0]}</b></div><div><small>Cities above 60</small><b id="k1"></b></div><div><small>Average of city means</small><b id="k2"></b></div><div><small>Winter vs monsoon</small><b id="k3"></b></div>`;
+ $('k1').textContent=over;anim($('k1'),over,0);anim($('k2'),avg,1);anim($('k3'),wr,1);$('k3').insertAdjacentText('beforeend','');
+ $('k3').dataset.x='1';
+ const hz=Math.max(5,Math.min(175,175-(avg-20)/100*170));
+ $('ha').style.background=`hsl(${hz} 75% 50%)`;$('hb').style.background=`hsl(${Math.max(0,hz-30)} 70% 45%)`;
+ const L=[['c1','up to 40'],['c2','40 to 60'],['c3','60 to 90'],['c4','90 to 150'],['c5','above 150']];
+ $('leg').innerHTML=L.map(([c,t])=>`<span><i style="background:var(--${c})"></i>${t}</span>`).join('');
+ if(!st.cmp){$('rh').textContent='Cities ranked, '+S[a-1].toLowerCase();
+  $('rank').innerHTML=rows.map(([c,r])=>`<div class="row ${c==st.sel?'on':''}" tabindex="0" data-c="${c}"><span>${c}</span><span class="tr"><i class="bar1" style="width:${r.v/220*100}%;background:${col(r.v)}"></i></span><span>${r.v.toFixed(0)}</span></div>`).join('')}
+ else{const d=cities.filter(c=>val(c,a)&&val(c,st.b)).map(c=>[c,val(c,st.b).v-val(c,a).v]).sort((x,y)=>y[1]-x[1]),m=Math.max(...d.map(x=>Math.abs(x[1])));
+  $('rh').textContent=`Change from ${S[a-1]} to ${S[st.b-1]} (µg/m³)`;
+  $('rank').innerHTML=d.map(([c,v])=>{const w=Math.abs(v)/m*50;return `<div class="row ${c==st.sel?'on':''}" tabindex="0" data-c="${c}"><span>${c}</span><span class="tr"><i class="bar1" style="left:${v>0?50:50-w}%;width:${w}%;background:${v>0?'var(--c4)':'var(--c1)'}"></i></span><span>${v>0?'+':''}${v.toFixed(0)}</span></div>`}).join('')}
+ $('rank').querySelectorAll('.row').forEach(e=>{e.onclick=()=>{st.sel=e.dataset.c;render()};e.onkeydown=k=>{if(k.key=='Enter'){st.sel=e.dataset.c;render()}}});
+ const c=st.sel;$('ch').textContent=`${c}, ${info[c].st}`;const H=164;
+ $('sb').innerHTML=[40,60].map(v=>`<div class="ref" style="bottom:${v/220*H}px"><span>${v}</span></div>`).join('')+S.map((s,i)=>{const r=val(c,i+1);return r?`<div class="sb"><em>${r.v.toFixed(0)}</em><div class="b" style="height:${r.v/220*H}px;background:${col(r.v)};opacity:${i+1==a?1:.5}"></div><small>${s}</small></div>`:`<div class="sb"><em>–</em><small>${s}</small></div>`}).join('');
+ const w1=val(c,1),m1=val(c,3);$('note').textContent=w1&&m1?`Winter air in ${c} is ${(w1.v/m1.v).toFixed(1)} times the monsoon level.`:'Not enough seasons recorded to compare winter with monsoon.';
+}
+maps.push(mk($('mA')),mk($('mB')));render();
+</script></body></html>

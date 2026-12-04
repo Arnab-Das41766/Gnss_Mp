@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>India's Air Quality Atlas — Season by Season (2015–2020)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="haze a" id="ha"></div>
+  <div class="haze b" id="hb"></div>
+
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="eyebrow">CPCB Daily Air Quality · 26 Cities · 2015–2020</div>
+        <h1>India's air, season by season</h1>
+        <p id="lede"></p>
+      </div>
+      <div class="top-actions">
+        <button class="btn" id="btnGuide" type="button">How to read</button>
+        <button class="btn" id="btnExport" type="button">Export CSV</button>
+        <button class="btn" id="btnTheme" type="button" aria-pressed="false">Dark mode</button>
+      </div>
+    </header>
+
+    <div class="controls-panel">
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <span class="ctrl-label">Mode</span>
+          <div class="seg" id="modes" role="group" aria-label="Dashboard mode"></div>
+        </div>
+        <div class="ctrl-group">
+          <span class="ctrl-label">Pollutant</span>
+          <div class="seg" id="pollutants" role="group" aria-label="Pollutant"></div>
+        </div>
+      </div>
+
+      <div class="ctrl-row">
+        <div class="ctrl-group" id="seasonGroup">
+          <span class="ctrl-label">Season</span>
+          <div class="seg" id="seasons" role="group" aria-label="Season"></div>
+        </div>
+        <div class="ctrl-group" id="yearGroup">
+          <span class="ctrl-label">Year</span>
+          <select id="yearSel" aria-label="Filter by year"></select>
+        </div>
+        <div class="ctrl-group" id="cmpGroup" hidden>
+          <span class="ctrl-label">Compare</span>
+          <select id="cmpA" aria-label="Primary comparison period"></select>
+          <span style="color:var(--mute)">vs</span>
+          <select id="cmpB" aria-label="Secondary comparison period"></select>
+        </div>
+        <div class="ctrl-group">
+          <span class="ctrl-label">Style</span>
+          <div class="seg" id="types" role="group" aria-label="Map style"></div>
+        </div>
+        <button class="btn danger" id="play" type="button" aria-pressed="false">Play seasons</button>
+      </div>
+    </div>
+
+    <div class="kp" id="kp"></div>
+
+    <div class="grid">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Spatial Distribution Across India</h2>
+          <div class="map-tools">
+            <button class="chip" id="togChoro" type="button" aria-pressed="true">Choropleth</button>
+            <button class="chip" id="togLabels" type="button" aria-pressed="true">Labels</button>
+            <button class="chip" id="togGrid" type="button" aria-pressed="true">Graticule</button>
+            <button class="chip" id="togBorders" type="button" aria-pressed="true">State Borders</button>
+            <button class="chip" id="zoomIn" type="button" title="Zoom in">+</button>
+            <button class="chip" id="zoomOut" type="button" title="Zoom out">−</button>
+            <button class="chip" id="zoomReset" type="button" title="Reset view">Reset</button>
+          </div>
+        </div>
+
+        <div class="maps" id="maps">
+          <figure>
+            <figcaption id="capA"></figcaption>
+            <div class="svg-wrap" id="wrapA">
+              <svg class="map-svg" id="mA" role="img" aria-label="India air quality map"></svg>
+            </div>
+          </figure>
+          <figure id="figB" hidden>
+            <figcaption id="capB"></figcaption>
+            <div class="svg-wrap" id="wrapB">
+              <svg class="map-svg" id="mB" role="img" aria-label="Comparison India air quality map"></svg>
+            </div>
+          </figure>
+        </div>
+        <div class="legend" id="leg"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2 id="rh">City Rankings</h2>
+          <select id="sortSel" aria-label="Sort cities">
+            <option value="desc">Highest first</option>
+            <option value="asc">Lowest first</option>
+            <option value="alpha">A – Z</option>
+          </select>
+        </div>
+
+        <div class="rank-controls">
+          <input class="search-input" id="citySearch" type="search" placeholder="Search city or state (e.g. Delhi, Kerala)..." aria-label="Search city or state">
+        </div>
+        <div id="rank"></div>
+
+        <div class="city-header">
+          <div>
+            <h3 id="ch">Delhi</h3>
+            <span class="city-meta" id="cmeta"></span>
+          </div>
+          <label style="font-size:12px;color:var(--mute);display:flex;align-items:center;gap:6px">
+            vs
+            <select id="cityCmpSel" aria-label="Compare with second city" style="font-size:12.5px;padding:4px 8px"></select>
+          </label>
+        </div>
+
+        <div class="tabs" id="detailTabs" role="tablist">
+          <button role="tab" data-tab="seasonal" aria-selected="true">Seasonal Profile</button>
+          <button role="tab" data-tab="trend" aria-selected="false">2015–2020 Trend</button>
+          <button role="tab" data-tab="monthly" aria-selected="false">Monthly Cycle</button>
+          <button role="tab" data-tab="aqi" aria-selected="false">AQI &amp; Pollutants</button>
+        </div>
+
+        <div id="tabBody"></div>
+        <p id="note"></p>
+      </section>
+    </div>
+
+    <footer>
+      Source: Central Pollution Control Board (CPCB) daily city readings (Jan 2015 – Jul 2020, 29,531 records across 26 cities) &amp; India state boundaries.
+      Dashed reference lines show CPCB national ambient air quality standards (annual &amp; 24-hr limits).
+      Use <b>Lockdown 2020</b> mode to compare the 25 Mar – 31 May 2020 nationwide lockdown against the exact same dates in 2019.
+    </footer>
+  </div>
+
+  <div id="tip" role="status" aria-live="polite"></div>
+
+  <div class="modal-backdrop" id="guideModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-labelledby="guideTitle">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h2 id="guideTitle">How to Read This Dashboard</h2>
+        <button class="btn" id="closeGuide" type="button">Close</button>
+      </div>
+      <p>This interactive atlas visualizes <b>29,531 daily air quality observations</b> across <b>26 Indian cities</b> from January 2015 to July 2020, overlaid on India's state and national boundaries.</p>
+      <h3>1. Modes</h3>
+      <ul>
+        <li><b>Seasonal Explorer:</b> Inspect any pollutant across Winter (Dec–Feb), Summer (Mar–May), Monsoon (Jun–Sep), Post-monsoon (Oct–Nov), or All Seasons, and filter by individual years (2015–2020).</li>
+        <li><b>Side-by-Side Compare:</b> Compare any two seasons directly on twin maps with diverging change bars (+/−).</li>
+        <li><b>Lockdown 2020:</b> Compares India's strict COVID-19 lockdown window (<b>25 Mar – 31 May 2020</b>) against the <b>same calendar dates in 2019</b>.</li>
+      </ul>
+      <h3>2. Map Controls</h3>
+      <ul>
+        <li><b>Bubbles / Heat Glow / Rings:</b> Switch visual encoding. Bubble radius and color both scale with concentration.</li>
+        <li><b>Zoom &amp; Pan:</b> Use the <b>+ / − / Reset</b> buttons or scroll/drag on the map to inspect dense clusters like Delhi–Gurugram or Kochi–Ernakulam.</li>
+        <li><b>Click any City or State:</b> Selecting a city updates the 4-tab Deep Dive panel (Seasonal Profile, 2015–2020 Trend, Monthly Cycle, and AQI/Multi-pollutant breakdown).</li>
+      </ul>
+      <h3>3. CPCB National Limits</h3>
+      <ul>
+        <li><b>PM2.5:</b> 40 µg/m³ (annual) / 60 µg/m³ (24-hr)</li>
+        <li><b>PM10:</b> 60 µg/m³ (annual) / 100 µg/m³ (24-hr)</li>
+        <li><b>NO₂:</b> 40 µg/m³ (annual) / 80 µg/m³ (24-hr)</li>
+        <li><b>AQI Buckets:</b> Good (0–50), Satisfactory (51–100), Moderate (101–200), Poor (201–300), Very Poor (301–400), Severe (&gt;400).</li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="india-geo.js"></script>
+  <script src="aq-data.js"></script>
+  <script src="app.js"></script>
+  <script src="chatbot.js"></script>
+
+  <!-- Floating RAG Chatbot -->
+  <button class="chat-fab" id="chatFab" type="button" aria-expanded="false" aria-controls="chatDrawer">
+    Ask Data AI
+  </button>
+
+  <aside class="chat-drawer" id="chatDrawer" aria-label="Project Data AI Assistant">
+    <div class="chat-head">
+      <div>
+        <strong>Data Assistant (RAG)</strong>
+        <span class="key-badge" id="chatKeyStatus">Groq Key: Not set</span>
+      </div>
+      <div style="display:flex;gap:6px">
+        <button class="chip" id="chatKeyToggle" type="button">API Key</button>
+        <button class="chip" id="chatClose" type="button">✕</button>
+      </div>
+    </div>
+
+    <div class="chat-key-panel" id="chatKeyPanel" hidden>
+      <label style="font-size:12px;color:var(--mute);display:block;margin-bottom:4px">
+        Groq API Key (stored locally in your browser only)
+      </label>
+      <input id="groqKeyInput" type="password" class="search-input" placeholder="gsk_..." autocomplete="off">
+      <div style="display:flex;gap:6px;margin-top:6px;align-items:center">
+        <select id="groqModelSel" aria-label="Groq model" style="flex:1;font-size:12px;padding:5px">
+          <option value="openai/gpt-oss-120b">openai/gpt-oss-120b</option>
+          <option value="openai/gpt-oss-20b">openai/gpt-oss-20b</option>
+          <option value="qwen/qwen3.8-27b">qwen/qwen3.8-27b</option>
+        </select>
+        <button class="btn primary" id="saveGroqKey" type="button" style="padding:5px 10px;font-size:12px">Save</button>
+        <button class="btn" id="clearGroqKey" type="button" style="padding:5px 10px;font-size:12px">Clear</button>
+      </div>
+    </div>
+
+    <div class="chat-prompts">
+      <button class="chat-chip" type="button">Which city has the worst winter PM2.5?</button>
+      <button class="chat-chip" type="button">How did Lockdown 2020 affect Delhi?</button>
+      <button class="chat-chip" type="button">Compare Patna and Bengaluru</button>
+    </div>
+
+    <div class="chat-msgs" id="chatMsgs"></div>
+
+    <div class="chat-input-row">
+      <input id="chatInput" type="text" placeholder="Ask strictly about the dataset..." aria-label="Ask a question about the air quality dataset">
+      <button class="btn primary" id="chatSend" type="button">Send</button>
+    </div>
+  </aside>
+</body>
+</html>
