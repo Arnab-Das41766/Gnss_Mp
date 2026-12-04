@@ -334,17 +334,21 @@
     };
     updateKeyBadge();
 
-    fab.onclick = () => {
+    const toggleDrawer = () => {
       chatState.open = !chatState.open;
       drawer.classList.toggle("open", chatState.open);
       fab.setAttribute("aria-expanded", chatState.open);
+      if ($("btnChatTop")) $("btnChatTop").setAttribute("aria-expanded", chatState.open);
       if (chatState.open) $("chatInput").focus();
     };
-    $("chatClose").onclick = () => {
+    fab.addEventListener("click", toggleDrawer);
+    if ($("btnChatTop")) $("btnChatTop").addEventListener("click", toggleDrawer);
+    $("chatClose").addEventListener("click", () => {
       chatState.open = false;
       drawer.classList.remove("open");
       fab.setAttribute("aria-expanded", "false");
-    };
+      if ($("btnChatTop")) $("btnChatTop").setAttribute("aria-expanded", "false");
+    });
     $("chatKeyToggle").onclick = () => {
       keyPanel.hidden = !keyPanel.hidden;
     };
